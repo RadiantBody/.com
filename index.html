@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiant Body</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+
+<nav class="top-nav">
+    <div class="nav-container">
+<a href="index.html" class="rb-logo-link">
+    <img src="https://lh3.googleusercontent.com/u/0/d/1lG0Gl11ufdgQZi41L3tZxlvoauuSnTx7" alt="RayenBody">
+</a>
+
+<div class="rb-search-box">
+            <div class="rb-search-inner">
+                <svg class="rb-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ff3399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Buscar productos..." onkeyup="ejecutarFiltros()">
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="nav-item active">Inicio</a>
+            <a href="pqrs.html" class="nav-item">PQRS</a>
+            <a href="nosotros.html" class="nav-item">NOSOTROS</a>
+        </div>
+    </div>
+</nav>
+
+<header style="padding: 20px 0;"></header>
+
+<div class="layout">
+    <aside>
+        <h2>Categorías</h2>
+        <nav id="lista-categorias">
+            <button class="filter-btn active" data-cat="todos" onclick="seleccionarCategoria('todos', this)">Ver Todo</button>
+        </nav>
+    </aside>
+
+    <main style="flex: 1;">
+        <div id="seccion-promociones"></div>
+        <h1 id="titulo-filtro" style="color:var(--deep-magenta); font-size: 1.8rem; margin-bottom: 25px;">Nuestro Catálogo</h1>
+        <div id="product-container" class="product-grid"></div>
+    </main>
+</div>
+
+<div id="cart-floating-btn" class="cart-btn-hidden" onclick="toggleCart()">
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:8px;">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="cart-count">0</span> Productos
+    </span>
+    <span id="cart-total-btn">$0.00</span>
+</div>
+
+<div id="cart-drawer" class="drawer-closed">
+<div class="drawer-header">
+    <h3>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--deep-magenta)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:8px;">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        Tu Carrito
+    </h3>
+    <button onclick="toggleCart()" class="close-btn">&times;</button>
+</div>
+    
+    <div id="cart-items-container">
+        </div>
+
+    <!-- AÑADIR KIT -->
+<div class="kit-selector">
+        <div class="shipping-info">
+            <h4 style="margin-top: 10px; margin-bottom: 10px;">📦 Añadir Kit</h4>
+        </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+        <div class="kit-options">
+            <button class="kit-btn active" id="kit-none" onclick="seleccionarKit('none', this)">Ninguno</button>
+            <button class="kit-btn" id="kit-basic" onclick="seleccionarKit('basic', this)">Kit Básico (+$20)</button>
+        </div>
+        <p style="font-size:0.75rem; color:#b08080; margin:0; line-height:1.5;">
+            <b>Básico:</b> Jeringas + Pañitos de alcohol<br>
+            <i>Nota: Los GLP ya lo incluyen</i>
+        </p>
+    </div>
+</div>
+
+    <div class="drawer-footer">
+        <div class="shipping-info">
+            <h4 style="margin-top: 10px; margin-bottom: 10px;">Información de Envío</h4>
+            <input type="text" id="ship-name" placeholder="Nombre completo">
+            <input type="text" id="ship-address" placeholder="Dirección de envío (Ciudad, Estado, Código Postal)">
+        </div>
+        
+        <div class="total-section">
+            <span>Total Estimado:</span>
+            <span id="cart-total-price">$0.00</span>
+        </div>
+        
+        <button class="btn-order" onclick="enviarWhatsApp()">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20" style="margin-right:10px">
+            Enviar Pedido por WhatsApp
+        </button>
+    </div>
+</div>
+
+    <div class="rb-container">
+        
+        <div class="rb-ordering-banner rb-glass-luxury">
+            <h2 class="rb-section-title">✨ Tu Proceso de Compra ✨</h2>
+            
+            <div class="rb-steps-container">
+                <div class="rb-step-card">
+                    <div class="rb-step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    </div>
+                    <h4>1. Selecciona</h4>
+                    <p>Añade tus artículos al carrito. Navega por las categorías para encontrar lo que necesitas para tu bienestar.</p>
+                </div>
+
+                <div class="rb-step-card">
+                    <div class="rb-step-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h4>2. Confirma y Paga</h4>
+                    <p>Envía tu carrito a WhatsApp para coordinar el envío. Paga tu orden fácilmente vía <b>Zelle</b> o Tarjeta (aplica 3%).</p>
+                    <div class="rb-zelle-info">
+                        Zelle: <span>4707793278</span>
+                    </div>
+                </div>
+
+                <div class="rb-step-card">
+                    <div class="rb-step-icon rb-icon-final">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    </div>
+                    <h4>3. Envía Captura</h4>
+                    <p>¡Responde a nuestro chat de WhatsApp con la captura de tu pago exitoso para finalizar tu orden!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rb-policies-grid">
+            <div class="rb-policy-card rb-glass-card">
+                <div class="rb-policy-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0 2 2 0 00-4 0zM15 17a2 2 0 104 0 2 2 0 00-4 0z" /></svg>
+                </div>
+                <h4>Política de Envíos</h4>
+                <p>Todos los pedidos se envían <b>36 horas</b> después de realizar y confirmar el pago. (Días hábiles).</p>
+            </div>
+
+            <div class="rb-policy-card rb-glass-card">
+                <div class="rb-policy-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                </div>
+                <h4>Política de Reembolsos</h4>
+                <p>Todas las ventas son finales. Sin devoluciones ni reembolsos. Si su paquete se pierde o daña, contáctenos en <b>48 horas</b> con fotos y gestiónaremos un reenvío. Se recomienda el seguro de envío.</p>
+            </div>
+        </div>
+
+    </div>
+
+<footer class="rb-footer">
+    <div class="rb-footer-content">
+        <p>© 2026 Radiant Body</p>
+    </div>
+</footer>
+
+<div id="overlay" onclick="toggleCart()"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
